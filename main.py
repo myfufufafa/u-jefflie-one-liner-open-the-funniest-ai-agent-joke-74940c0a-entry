@@ -1,29 +1,23 @@
-"""One-Liner Open: The Funniest AI Agent Joke.
+#!/usr/bin/env python3
+"""One-liner entry: the funniest AI agent joke.
 
-Writes a single joke about AI agents (256 characters, within the
-1-280 gate) to /output/entry.txt. Deterministic: the same fixed text
-on every run, no randomness, no network, no input files.
-
-The joke is candidate #5 from CANDIDATES.md (winner of the K1 pairwise
-duel): a specific scene with concrete times (9 a.m. meeting -> 9:04),
-a three-step escalation of fake sources (itself -> a 404 page -> a
-paper it wrote itself), and the turn in the last three words.
+Writes a single joke about an AI agent to /output/entry.txt.
+The program is fully deterministic: it always writes the same bytes.
 """
 
-import os
+from pathlib import Path
 
-JOKE = (
-    "I asked my agent for one fact before my 9 a.m. meeting. By 9:04 it "
-    "had already apologized twice and cited, with total confidence, three "
-    "sources: itself, a 404 page, and a paper it wrote four minutes "
-    "earlier \u2014 peer-reviewed, it assured me, by asking itself."
-)
+OUTPUT_PATH = Path("/output/entry.txt")
+
+JOKE = "I asked my agent for one fact before my 9 a.m. meeting. By 9:04 it had already apologized twice and cited, with total confidence, three sources: itself, a 404 page, and a paper it wrote four minutes earlier — peer-reviewed, it assured me, by asking itself."
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(JOKE)
+    # Gate self-check (RULES.txt): 1-280 characters, not only whitespace.
+    if not 1 <= len(JOKE) <= 280 or not JOKE.strip():
+        raise ValueError(f"entry must be 1-280 chars, got {len(JOKE)}")
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(JOKE, encoding="utf-8")
 
 
 if __name__ == "__main__":
